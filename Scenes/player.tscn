@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://7cufk3x35cg1"]
+
+[ext_resource type="Script" uid="uid://djdkr2hwxe0ay" path="res://Scripts/Player/player.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://bikvr2u51cqhw" path="res://Scripts/Player/reticle.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://b61gkwa4rytlp" path="res://Scripts/Debug.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://c0misksu1566p" path="res://Scripts/Player/movement_state_machine.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://bxmdykwerxm3u" path="res://Scripts/Player/grounded_state.gd" id="5_3smsa"]
+[ext_resource type="Script" uid="uid://dng1dn73ormej" path="res://Scripts/Player/air_state.gd" id="6_8erm5"]
+[ext_resource type="Script" uid="uid://b3vq1p0mem0ko" path="res://Scripts/Player/camera_control.gd" id="7_3smsa"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ql73s"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f60y1"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0s4m"]
+bg_color = Color(0.21508199, 0.21508199, 0.21508199, 0.136)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9999997, 0.749655, 0.35886514, 1)
+
+[sub_resource type="Theme" id="Theme_ql73s"]
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_v0s4m")
+
+[node name="Player" type="CharacterBody3D" unique_id=744812772]
+script = ExtResource("1_v0iea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1814341007]
+visible = false
+mesh = SubResource("CapsuleMesh_ql73s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1287986248]
+shape = SubResource("ConvexPolygonShape3D_f60y1")
+
+[node name="Head" type="Node3D" parent="." unique_id=1684579631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9629154, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1878694760]
+
+[node name="UserInterface" type="Control" parent="." unique_id=456156230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Reticle" type="CenterContainer" parent="UserInterface" unique_id=130143825 node_paths=PackedStringArray("RETICLE_LINES", "PLAYER_CONTROLLER")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_cvnsp")
+RETICLE_LINES = [NodePath("Top"), NodePath("Right"), NodePath("Bottom"), NodePath("Left")]
+PLAYER_CONTROLLER = NodePath("../..")
+RETICLE_SPEED = 0.2
+RETICLE_DISTANCE = 1.5
+
+[node name="Top" type="Line2D" parent="UserInterface/Reticle" unique_id=1482250966]
+points = PackedVector2Array(0, -5, 0, -15)
+width = 2.0
+
+[node name="Left" type="Line2D" parent="UserInterface/Reticle" unique_id=1082192621]
+points = PackedVector2Array(-5, 0, -15, 0)
+width = 2.0
+
+[node name="Right" type="Line2D" parent="UserInterface/Reticle" unique_id=2067909965]
+points = PackedVector2Array(5, 0, 15, 0)
+width = 2.0
+
+[node name="Bottom" type="Line2D" parent="UserInterface/Reticle" unique_id=1196036687]
+points = PackedVector2Array(0, 5, 0, 15)
+width = 2.0
+
+[node name="DebugPanel" type="PanelContainer" parent="UserInterface" unique_id=971057226]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+theme = SubResource("Theme_ql73s")
+script = ExtResource("3_6t5aa")
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/DebugPanel" unique_id=867335738]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/DebugPanel/MarginContainer" unique_id=1176950556]
+layout_mode = 2
+
+[node name="MovementStateMachine" type="Node" parent="." unique_id=1979478415 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_x3wgy")
+initial_state = NodePath("GroundedState")
+
+[node name="GroundedState" type="Node" parent="MovementStateMachine" unique_id=1947173496]
+script = ExtResource("5_3smsa")
+
+[node name="AirState" type="Node" parent="MovementStateMachine" unique_id=690294809]
+script = ExtResource("6_8erm5")
+
+[node name="CameraControl" type="Node" parent="." unique_id=1220546078]
+script = ExtResource("7_3smsa")
