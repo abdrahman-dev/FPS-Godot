@@ -2,25 +2,7 @@ extends State
 
 func physics_update(delta: float) -> void:
 
-	player.dash_cooldown_left -= delta
-
-	if player.dash_time_left > 0:
-		player.dash_time_left -= delta
-		if player.dash_time_left <= 0:
-			player.is_dashing = false
-
-	if player.is_dashing:
-		player.velocity = player.dash_direction * player.dash_speed
-		return
-
-	if Input.is_action_just_pressed("dash") and player.dash_cooldown_left <= 0.0:
-		player.dash_direction = player.get_movement_direction()
-		if player.dash_direction == Vector3.ZERO:
-			player.dash_direction = -player.transform.basis.z
-		player.dash_time_left = player.dash_duration
-		player.dash_cooldown_left = player.dash_cooldown
-		player.is_dashing = true
-		player.get_node("CameraControl").trigger_dash_effect(player.dash_duration)
+	if handle_dash(delta):
 		return
 
 	player.jump_buffer_timer -= delta
@@ -41,6 +23,8 @@ func physics_update(delta: float) -> void:
 		transition.emit("AirState")
 		return
 
+	player.velocity.y = min(player.velocity.y, -player.ground_stick_force)
+
 	var direction: Vector3 = player.get_movement_direction()
 
 	var speed: float = player.walk_speed
@@ -49,6 +33,10 @@ func physics_update(delta: float) -> void:
 	if player.is_sprinting():
 		speed = player.sprint_speed
 		acceleration = player.sprint_acceleration
+
+	var h_speed := Vector2(player.velocity.x, player.velocity.z).length()
+	if not player.is_sprinting() and h_speed > player.walk_speed:
+		acceleration = player.sprint_deceleration
 
 	var target_velocity: Vector3 = direction * speed
 

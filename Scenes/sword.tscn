@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cn4kousmdhatc"]
+
+[ext_resource type="Script" uid="uid://cvrxb4bhqnyj5" path="res://Scripts/Weapons/sword.gd" id="1_goa0h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ql73s"]
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_50033"]
+points = PackedVector3Array(0.049999997, 0.47900528, 0.049999997, -0.05792563, -0.50793654, -0.05792563, -0.05792563, -0.50793654, 0.053163733, 0.053163733, -0.50793654, -0.05792563, -0.05792563, 0.50793654, -0.05792563, -0.05792563, 0.50793654, 0.053163733, 0.053163733, 0.50793654, -0.05792563, 0.049999997, -0.47900528, 0.049999997)
+
+[node name="Sword" type="Node3D" unique_id=746438601]
+script = ExtResource("1_goa0h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2027781131]
+mesh = SubResource("BoxMesh_ql73s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1898562758]
+shape = SubResource("ConvexPolygonShape3D_50033")
