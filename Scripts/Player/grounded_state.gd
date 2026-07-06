@@ -20,6 +20,7 @@ func physics_update(delta: float) -> void:
 		player.jump_buffer_timer = 0.0
 		player.coyote_timer = 0.0
 		player.velocity.y = player.jump_velocity
+		player.play_jump_sound()
 		transition.emit("AirState")
 		return
 

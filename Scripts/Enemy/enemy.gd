@@ -14,6 +14,7 @@ extends CharacterBody3D
 @export_group("LOS")
 @onready var los: RayCast3D = $LOS
 var los_timer: float = 0.0
+const DAMAGE_NUMBER_SCENE := preload("res://Scenes/damage_number.tscn")
 
 var current_hp: float
 var player: Player
@@ -88,11 +89,18 @@ func attack_player(delta: float, dist: float) -> void:
 		print("Enemy attacked player for ", attack_damage)
 		var dir := (player.global_position - global_position).normalized()
 		player.apply_knockback(dir, player_knockback_force)
-		player.get_node("CameraControl").add_shake(0.25)
+		player.combat_feedback.play_hit_feedback(0.25)
 
 func take_damage(amount: float) -> void:
 	current_hp -= amount
+
+	var damage_number := DAMAGE_NUMBER_SCENE.instantiate() as DamageNumber
+	get_tree().current_scene.add_child(damage_number)
+	damage_number.global_position = $DamageNumberAnchor.global_position
+	damage_number.setup(amount)
+
 	print(name, " HP: ", current_hp)
+
 	if current_hp <= 0.0:
 		die()
 

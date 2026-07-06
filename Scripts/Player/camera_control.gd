@@ -4,21 +4,20 @@ extends Node
 @export var mouse_sensitivity: float = 0.0035
 
 @export_group("Head Bob")
-@export var bob_frequency: float = 0.7
-@export var bob_amplitude: float = 0.007
+@export var bob_frequency: float = 0.6
+@export var bob_amplitude: float = 0.005
 @export var bob_lerp_speed: float = 16.0
 
 @export_group("Tilt")
-@export var tilt_amount: float = 2.5
-@export var tilt_speed: float = 14.0
+@export var tilt_amount: float = 1.8
+@export var tilt_speed: float = 10.0
 @export var velocity_tilt_amount: float = 0.10
 
 @export_group("FOV")
 @export var base_fov: float = 85.0
 @export var max_fov: float = 100.0
-@export var dash_fov: float = 115.0
-@export var fov_speed: float = 22.0
-
+@export var dash_fov: float = 105.0
+@export var fov_speed: float = 18.0
 
 @export_group("Mouse Sway")
 @export var sway_amount: float = 0.00018
@@ -33,14 +32,14 @@ extends Node
 @export var shake_decay: float = 10.0
 
 @export_group("Head Lag")
-@export var head_lag_amount: float = 0.20
-@export var head_lag_speed: float = 14.0
+@export var head_lag_amount: float = 0.06
+@export var head_lag_speed: float = 10.0
 @export var head_lag_velocity_weight: float = 0.014
 @export var head_lag_landing_boost: float = 0.9
 
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var head: Node3D = player.get_node("Head")
-@onready var camera: Camera3D = head.get_node("Camera3D")
+@onready var camera: Camera3D = head.get_node("CameraPivot/Camera3D")
 
 var pitch := 0.0
 var bob_time := 0.0
@@ -73,7 +72,6 @@ func _ready() -> void:
 	default_position = camera.position
 	camera.fov = base_fov
 	player.dash_started.connect(_on_player_dash_started)
-	
 	shake_noise = FastNoiseLite.new()
 	shake_noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	shake_noise.frequency = 0.5
@@ -85,7 +83,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		pitch -= event.relative.y * mouse_sensitivity
 		pitch = clamp(pitch, deg_to_rad(-89.0), deg_to_rad(89.0))
 		head.rotation.x = pitch
-
 		target_sway.x = clamp(-event.relative.x * sway_amount, -0.012, 0.012)
 		target_sway.y = clamp(event.relative.y * sway_amount, -0.012, 0.012)
 
@@ -152,7 +149,7 @@ func update_tilt(delta: float) -> void:
 	var input := Input.get_axis("move_left", "move_right")
 	var local_velocity: Vector3 = player.transform.basis.inverse() * player.velocity
 	var side_velocity_tilt: float = -local_velocity.x * velocity_tilt_amount
-	
+
 	current_tilt = lerp(current_tilt, (-input * tilt_amount) + side_velocity_tilt, delta * tilt_speed)
 	camera.rotation.z = deg_to_rad(current_tilt)
 
@@ -166,17 +163,12 @@ func update_dash(delta: float) -> void:
 
 func update_fov(delta: float) -> void:
 	var target_fov: float = base_fov
-
 	if is_dashing:
 		target_fov = dash_fov
 	elif player.is_sprinting():
 		target_fov = max_fov
+	camera.fov = lerp(camera.fov, target_fov, delta * fov_speed)
 
-	camera.fov = lerp(
-		camera.fov,
-		target_fov,
-		delta * fov_speed
-	)
 
 func update_sway(delta: float) -> Vector3:
 	current_sway = current_sway.lerp(target_sway, delta * sway_speed)
@@ -209,7 +201,6 @@ func update_head_lag(delta: float) -> Vector3:
 func update_recoil(delta: float) -> void:
 	recoil_pitch = lerp(recoil_pitch, 0.0, delta * 10.0)
 	recoil_yaw = lerp(recoil_yaw, 0.0, delta * 10.0)
-	
 	camera.rotation.x = deg_to_rad(recoil_pitch)
 	camera.rotation.y = deg_to_rad(recoil_yaw)
 

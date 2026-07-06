@@ -4,6 +4,7 @@ extends Weapon
 func equip() -> void:
 	damage = 25.0
 	knockback_force = 12.0
+	attack_range = 1.5
 	print("TestSword equipped")
 
 func unequip() -> void:
@@ -23,13 +24,10 @@ func attack(shape_cast: ShapeCast3D) -> void:
 			hit.take_damage(damage)
 			print("Hit " + hit.name + " for " + str(damage))
 
-			Engine.time_scale = 0.05
-			await get_tree().create_timer(0.05, true, false)
-			Engine.time_scale = 1.0
-
 			var dir: Vector3 = (hit.global_position - player.global_position).normalized()
 			hit.apply_knockback(dir, knockback_force)
 
-			player.get_node("CameraControl").add_shake(0.15)
+			player.combat_feedback.play_hit_feedback()
+			play_attack_animation()
 
 	is_attacking = false

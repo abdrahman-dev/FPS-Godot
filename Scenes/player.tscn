@@ -1,22 +1,88 @@
 [gd_scene format=3 uid="uid://7cufk3x35cg1"]
 
 [ext_resource type="Script" uid="uid://djdkr2hwxe0ay" path="res://Scripts/Player/player.gd" id="1_v0iea"]
-[ext_resource type="Script" uid="uid://dogmeqn4fn2vs" path="res://Scripts/Weapons/weapon_controller.gd" id="2_8erm5"]
 [ext_resource type="Script" uid="uid://bikvr2u51cqhw" path="res://Scripts/Player/reticle.gd" id="2_cvnsp"]
-[ext_resource type="PackedScene" uid="uid://cn4kousmdhatc" path="res://Scenes/sword.tscn" id="2_f1ek2"]
+[ext_resource type="PackedScene" uid="uid://cn4kousmdhatc" path="res://Scenes/sword.tscn" id="2_pu2lt"]
 [ext_resource type="Script" uid="uid://b61gkwa4rytlp" path="res://Scripts/Debug.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://dogmeqn4fn2vs" path="res://Scripts/Weapons/weapon_controller.gd" id="3_ukyrk"]
 [ext_resource type="Script" uid="uid://c0misksu1566p" path="res://Scripts/Player/movement_state_machine.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://bxmdykwerxm3u" path="res://Scripts/Player/grounded_state.gd" id="5_3smsa"]
 [ext_resource type="Script" uid="uid://dng1dn73ormej" path="res://Scripts/Player/air_state.gd" id="6_8erm5"]
 [ext_resource type="Script" uid="uid://b3vq1p0mem0ko" path="res://Scripts/Player/camera_control.gd" id="7_3smsa"]
+[ext_resource type="AudioStream" uid="uid://bqglenq8qfcwg" path="res://Sounds/moving.mp3" id="11_ukyrk"]
+[ext_resource type="AudioStream" uid="uid://cpu5se4rvrekk" path="res://Sounds/jump.wav" id="12_7dp3o"]
+[ext_resource type="AudioStream" uid="uid://ceucx5e0laxdu" path="res://Sounds/hurt.mp3" id="13_h4iuc"]
+[ext_resource type="Script" uid="uid://b0poey3sggh4i" path="res://Scripts/Player/combat_feedback.gd" id="14_7dp3o"]
+[ext_resource type="Script" uid="uid://c64ywfrxkfgl4" path="res://Scripts/Player/weapon_animator.gd" id="14_h4iuc"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ql73s"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f60y1"]
 points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
 
+[sub_resource type="Animation" id="Animation_tx1dd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.013962634, 0, 0.0052359877)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.006, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gymyn"]
+resource_name = "breathing"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.013962634, 0, 0.0052359877), Vector3(0, 0, 0), Vector3(-0.006981317, 0, -0.0034906585), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.006, 0), Vector3(0, 0, 0), Vector3(0, -0.003, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pu2lt"]
+_data = {
+&"RESET": SubResource("Animation_tx1dd"),
+&"breathing": SubResource("Animation_gymyn")
+}
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_8erm5"]
-radius = 0.4
+radius = 0.75
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0s4m"]
 bg_color = Color(0.21508199, 0.21508199, 0.21508199, 0.136)
@@ -33,9 +99,38 @@ MarginContainer/constants/margin_right = 10
 MarginContainer/constants/margin_top = 10
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_v0s4m")
 
+[sub_resource type="Gradient" id="Gradient_ukyrk"]
+offsets = PackedFloat32Array(0.021276595, 0.5425532, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.518, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4jyoo"]
+gradient = SubResource("Gradient_ukyrk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rceul"]
+emission_shape_scale = Vector3(0.35, 0.02, 0.35)
+emission_shape = 3
+emission_box_extents = Vector3(0.35, 0.05, 0.35)
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 0.39999998
+initial_velocity_max = 0.79999995
+gravity = Vector3(0, -2, 0)
+scale_min = 0.45
+scale_max = 0.84999996
+color_ramp = SubResource("GradientTexture1D_4jyoo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdhfp"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+
+[sub_resource type="QuadMesh" id="QuadMesh_v0s4m"]
+material = SubResource("StandardMaterial3D_sdhfp")
+size = Vector2(0.05, 0.05)
+
 [node name="Player" type="CharacterBody3D" unique_id=744812772 groups=["player"]]
 script = ExtResource("1_v0iea")
-starting_weapon = ExtResource("2_f1ek2")
+starting_weapon = ExtResource("2_pu2lt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1814341007]
 visible = false
@@ -45,24 +140,31 @@ mesh = SubResource("CapsuleMesh_ql73s")
 shape = SubResource("ConvexPolygonShape3D_f60y1")
 
 [node name="Head" type="Node3D" parent="." unique_id=1684579631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9629154, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1878694760]
+[node name="CameraPivot" type="Node3D" parent="Head" unique_id=634905996]
+transform = Transform3D(0.9999863, -0.005235964, 0, 0.0052354536, 0.99988884, -0.01396218, 7.3105475e-05, 0.0139619885, 0.99990255, 0, 0.006, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head/CameraPivot" unique_id=1878694760]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Head/CameraPivot" unique_id=1849792916]
+libraries/ = SubResource("AnimationLibrary_pu2lt")
 
 [node name="AttackCast" type="ShapeCast3D" parent="Head" unique_id=255649850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 shape = SubResource("SphereShape3D_8erm5")
 collision_mask = 2
 
-[node name="Hands" type="Node3D" parent="Head" unique_id=133299303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4268304, -0.31016874, -0.7075697)
+[node name="Hands" type="Node3D" parent="Head" unique_id=1752234124]
 
-[node name="WeaponPivot" type="Node3D" parent="Head/Hands" unique_id=616601223]
+[node name="RightHand" type="Node3D" parent="Head/Hands" unique_id=74963495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8914236, -0.2471292, -0.9288579)
 
-[node name="RightHand" type="Node3D" parent="Head/Hands" unique_id=146780288]
+[node name="WeaponPivot" type="Node3D" parent="Head/Hands/RightHand" unique_id=816144467]
+script = ExtResource("14_h4iuc")
 
-[node name="WeaponController" type="Node" parent="Head/Hands/RightHand" unique_id=483543637]
-script = ExtResource("2_8erm5")
+[node name="WeaponController" type="Node" parent="Head/Hands/RightHand" unique_id=170851388]
+script = ExtResource("3_ukyrk")
 
 [node name="UserInterface" type="Control" parent="." unique_id=456156230]
 layout_mode = 3
@@ -136,3 +238,24 @@ script = ExtResource("6_8erm5")
 
 [node name="CameraControl" type="Node" parent="." unique_id=1220546078]
 script = ExtResource("7_3smsa")
+
+[node name="Sounds" type="Node" parent="." unique_id=330356299]
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1396764378]
+stream = ExtResource("11_ukyrk")
+
+[node name="JumpPlayer" type="AudioStreamPlayer3D" parent="Sounds" unique_id=929855231]
+stream = ExtResource("12_7dp3o")
+
+[node name="HurtPlayer" type="AudioStreamPlayer3D" parent="Sounds" unique_id=650869574]
+stream = ExtResource("13_h4iuc")
+
+[node name="DustParticles" type="GPUParticles3D" parent="." unique_id=203437902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+amount = 40
+lifetime = 0.35000000000000003
+process_material = SubResource("ParticleProcessMaterial_rceul")
+draw_pass_1 = SubResource("QuadMesh_v0s4m")
+
+[node name="CombatFeedback" type="Node" parent="." unique_id=1290613871]
+script = ExtResource("14_7dp3o")
